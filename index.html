@@ -299,7 +299,7 @@ const GRANOS = ["Cebada (disp.)","Girasol (disp.)","Maíz (disp.)","Soja (disp.)
 const SECTORES = {
   agricultura:{nombre:"Agrícola",bases:GRANOS,default:"Girasol (disp.)",insumos:["Fosfato monoamónico","Urea","Superfosfato simple","Flete 300 km","Gasoil agropecuario","Engeo","2,4 D 100%","Glifosato 54%","Unidad Técnica Agrícola (UTA)"]},
   lecheria:{nombre:"Lechería / Tambo",bases:["Litro de leche"],default:"Litro de leche",insumos:["Espina de pescado 12+12","Estaca completa con balde","Electrificador picana 12 V 120 km","Hilux 4x4 DC SRV 2.8 TDI 6 AT HAR","UVA","Gasoil agropecuario","Empleado rural","Flete 300 km","Tierra en zona maicera","Balanceado Iniciador Ternero","Balanceado Pre Parto s/sales aniónicas","Balanceado Vaca Producción (16%)","Concentrado Iniciador 40% Recría 30%","Concentrado Pre Parto c/sales aniónicas","Concentrado Vaca Producción (10-20%)","Maíz (disp.)","Soja (disp.)"]},
-  ganaderia:{nombre:"Ganadería",bases:["Novillito Esp. h 390","Ternero 160-180 kg","Novillito 260-300 kg","Novillo Esp.Joven +430","Vacas C. Gtía. Preñez Usada"],default:"Novillito Esp. h 390",insumos:["Balanceado Engorde Novillo","Alfalfa - Grupo 7","Maíz (disp.)","Ternero 180-200 kg","Novillito 260-300 kg","Urea","Fosfato diamónico","Gasoil agropecuario","Unidad Técnica Agrícola (UTA)","Empleado rural","Poste quebracho colorado","Alambre 17/15 x 1.000 m Fortin","Cepo Mod. A","Tierra en zona invernada","Tierra en zona de cría","Hilux 4x4 CS DX 2.4 TDI 6 MT HAR","Segadora C400","Rotoenfardadora 461M","6170J (170 HP)","Mixer 8,5 m3, 1 eje (2913)"]}
+  ganaderia:{nombre:"Ganadería",bases:["Novillito Esp. h 390","Ternero 160-180 kg","Novillito 260-300 kg","Novillo Esp.Joven +430","Vacas C. Gtía. Preñez Usada","Vaca nueva con cría"],default:"Novillito Esp. h 390",insumos:["Balanceado Engorde Novillo","Alfalfa - Grupo 7","Maíz (disp.)","Ternero 180-200 kg","Novillito 260-300 kg","Urea","Fosfato diamónico","Gasoil agropecuario","Unidad Técnica Agrícola (UTA)","Empleado rural","Poste quebracho colorado","Alambre 17/15 x 1.000 m Fortin","Cepo Mod. A","Tierra en zona invernada","Tierra en zona de cría","Hilux 4x4 CS DX 2.4 TDI 6 MT HAR","Segadora C400","Rotoenfardadora 461M","6170J (170 HP)","Mixer 8,5 m3, 1 eje (2913)"]}
 };
 
 // Solapa Variación (notebook de variación % por grupo)
@@ -861,7 +861,7 @@ function sincronizarControles(){
   $("p-modo").value=state.peli.modo; $("p-an-campo").hidden = state.peli.modo==="todo";
   $("v-desde").value=state.vari.desde; $("v-hasta").value=state.vari.hasta;
   const cfg = SECTORES[state.peli.sector], sel=$("p-base");
-  sel.innerHTML = cfg.bases.map(g=>`<option${g===state.peli.base?" selected":""}>${esc(g)}</option>`).join("");
+  sel.innerHTML = cfg.bases.map(g=>`<option value="${esc(g)}"${g===state.peli.base?" selected":""}>${esc(g)}${DB && !DB.nombres.has(g) ? " (no está en la base)" : ""}</option>`).join("");
   sel.disabled = cfg.bases.length < 2;
 }
 function bind(id, obj, key){ $(id).addEventListener("change", e=>{ if(e.target.value){ state[obj][key]=e.target.value; state.sel=null; render(); } }); }
